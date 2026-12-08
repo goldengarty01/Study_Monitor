@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FOCUS: Castaway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+</head>
+<body>
+  <div id="scene" class="scene"></div>
+
+  <header class="topbar">
+    <div class="panel who">
+      <div class="avatar">🧑‍🦱</div>
+      <div><b id="p-name">Castaway</b><small id="p-sub"></small></div>
+    </div>
+    <div class="panel mission">
+      <div class="mission-title" id="mission-title">Mission 1 · Repair the boat</div>
+      <div class="slots" id="slots"></div>
+      <div class="bar"><div id="mission-fill"></div></div>
+    </div>
+    <div class="top-actions">
+      <span class="chip monitor-chip" id="monitor-chip" hidden></span>
+      <button class="chip" id="story-btn" hidden>🎬 Story</button>
+      <button class="chip" id="map-btn">🗺️ World map</button>
+      <button class="chip" id="ladder-btn">⛵ Boats</button>
+      <button class="chip" id="sound-btn"></button>
+    </div>
+  </header>
+
+  <section class="panel work" id="work"></section>
+
+  <aside class="panel minimap" id="minimap" title="Open the world map">
+    <canvas id="mini-canvas"></canvas>
+  </aside>
+
+  <details class="panel test" id="test">
+    <summary>🧪 Test controls</summary>
+    <p>Until the webcam monitor is connected, these stand in for it.</p>
+    <div class="row">
+      <span>Speed</span>
+      <button data-speed="1">Real time</button>
+      <button data-speed="60">Fast (1 s = 1 min)</button>
+    </div>
+    <div class="row">
+      <span>Pretend it saw</span>
+      <button data-ev="phone">📱 Phone</button>
+      <button data-ev="screen">🎬 Entertainment</button>
+      <button data-ev="eyes_closed">😴 Eyes closed</button>
+      <button data-ev="away">🚶 Away</button>
+    </div>
+    <div class="row">
+      <span>Time of day</span>
+      <button data-hour="">Real time</button>
+      <button data-hour="11">Day</button>
+      <button data-hour="18.2">Sunset</button>
+      <button data-hour="23">Night</button>
+    </div>
+    <div class="row"><button id="reset-btn" class="danger">Start over</button></div>
+  </details>
+
+  <div id="modal" class="modal-wrap" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="js/engine.js"></script>
+  <script>
+    // Which world: the island (free) or The Deep (premium, ?world=deep). Same engine, different levels and 3D scene.
+    CW.DEEP = new URLSearchParams(location.search).get("world") === "deep";
+    if (CW.DEEP) { document.documentElement.classList.add("deep"); document.title = "FOCUS: The Deep"; }
+    document.write(`<script src="js/${CW.DEEP ? "deep-levels" : "levels"}.js"><\/script>`);
+  </script>
+  <script src="js/account.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/worldmap.js"></script>
+  <script src="js/ui.js"></script>
+  <script type="module">import(window.CW.DEEP ? "./js/deep-scene.js" : "./js/scene.js");</script>
+  <script type="module">import(window.CW.DEEP ? "./js/deep-cutscene.js" : "./js/cutscene.js");</script>
+  <script type="module" src="js/webcam.js"></script>
+  <script type="module" src="js/cloud.js"></script>
+</body>
+</html>

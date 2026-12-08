@@ -1,0 +1,9 @@
+mediapipe>=1.2
+opencv-python>=5.0
+pygame-ce>=2.5
+ultralytics>=8.4
+sentence-transformers>=6.2
+winrt-Windows.Media.Ocr
+winrt-Windows.Graphics.Imaging
+winrt-Windows.Storage.Streams
+winrt-Windows.Globalization

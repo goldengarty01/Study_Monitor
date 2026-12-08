@@ -1,0 +1,178 @@
+/* The island touches on top of site.css: sea-at-night sidebar, the island banner, colored tiles, gold achievements,
+   medals, and small animations (bars grow, panels rise, boats bob). All motion stops for "reduce motion" users. */
+
+body { background: linear-gradient(180deg, #e3f4fb 0, var(--bg) 320px) no-repeat, var(--bg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: linear-gradient(180deg, #0f2740 0, var(--bg) 320px) no-repeat, var(--bg); } }
+:root[data-theme="dark"] body { background: linear-gradient(180deg, #0f2740 0, var(--bg) 320px) no-repeat, var(--bg); }
+
+/* ---- buttons: a little lift */
+.btn { transition: background 0.15s, transform 0.12s, box-shadow 0.15s; }
+.btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(27, 134, 214, 0.25); }
+.btn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+.btn.ghost:hover:not(:disabled) { box-shadow: 0 2px 8px rgba(22, 50, 79, 0.08); }
+.btn.go { background: #1e8f58; color: #fff; }
+.btn.go:hover:not(:disabled) { background: #187a4b; box-shadow: 0 4px 12px rgba(30, 143, 88, 0.3); }
+
+/* ---- the sidebar: the sea at night, with waves, stars and a little boat */
+.side { background: linear-gradient(185deg, #12395c 0%, #0f2a44 55%, #0b2038 100%); border-right: 0; color: #e8f1f8; overflow: hidden; }
+.side .logo { color: #fff; }
+.side .logo span { color: var(--sun); }
+.side-link { color: #a9c4da; transition: background 0.15s, color 0.15s, transform 0.15s; }
+.side-link:hover { background: rgba(255, 255, 255, 0.07); color: #fff; transform: translateX(2px); }
+.side-link.on { background: rgba(76, 192, 230, 0.18); color: #fff; box-shadow: inset 3px 0 0 var(--sea); }
+.side-link.on svg { color: var(--sea); }
+.side-link .count { background: var(--coral); animation: pop 0.4s ease-out; }
+.side .play { background: #1e8f58; color: #fff; }
+.side .play:hover:not(:disabled) { background: #187a4b; box-shadow: 0 4px 14px rgba(43, 182, 115, 0.35); }
+.side-user { border-top-color: rgba(255, 255, 255, 0.1); position: relative; z-index: 1; }
+.side-user .who-text b { color: #fff; }
+.side-user .who-text small { color: #8fb0c9; }
+.side .icon-btn { background: transparent; border-color: rgba(255, 255, 255, 0.15); color: #a9c4da; }
+.side .icon-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.side-sea { position: absolute; left: 0; right: 0; bottom: 64px; height: 120px; pointer-events: none; }
+.side-sea .wave { position: absolute; left: 0; bottom: 0; width: 200%; height: 36px; }
+.side-sea .w1 { fill: rgba(76, 192, 230, 0.16); animation: drift 14s linear infinite; }
+.side-sea .w2 { fill: rgba(76, 192, 230, 0.10); animation: drift 22s linear infinite reverse; bottom: 8px; }
+.side-sea .boat { position: absolute; left: 58%; bottom: 20px; width: 34px; height: 34px; animation: bob 3.2s ease-in-out infinite; }
+.side-sea .star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; animation: twinkle 3s ease-in-out infinite; }
+
+/* ---- the island banner on the Overview */
+.island-banner { position: relative; overflow: hidden; border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; min-height: 156px;
+  background: linear-gradient(180deg, #8fd6f0 0%, #bfe9fb 60%, #4cc0e6 60.3%, #1b86d6 100%); color: #0f2a44; }
+.island-banner .text { position: relative; z-index: 2; max-width: 58%; }
+.island-banner h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -0.02em; }
+.island-banner p { margin: 0 0 14px; color: #24507a; font-weight: 500; }
+.island-banner .scene { position: absolute; right: 0; top: 0; bottom: 0; width: 48%; pointer-events: none; }
+.island-banner .sun { position: absolute; right: 10%; top: 14px; width: 42px; height: 42px; border-radius: 50%; background: var(--sun);
+  box-shadow: 0 0 0 8px rgba(255, 210, 63, 0.25), 0 0 34px rgba(255, 210, 63, 0.7); animation: glow 4s ease-in-out infinite; }
+.island-banner .cloud { position: absolute; width: 44px; height: 13px; border-radius: 13px; background: rgba(255, 255, 255, 0.9); animation: cloud 38s linear infinite; }
+.island-banner .cloud::before, .island-banner .cloud::after { content: ""; position: absolute; background: inherit; border-radius: 50%; }
+.island-banner .cloud::before { width: 22px; height: 22px; left: 7px; top: -10px; }
+.island-banner .cloud::after { width: 16px; height: 16px; left: 22px; top: -6px; }
+.island-banner .isle { position: absolute; right: 24%; bottom: 33%; width: 124px; height: 70px; }
+.island-banner .palm { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite; }
+.island-banner .boat { position: absolute; left: 66%; bottom: 10%; width: 38px; height: 38px; animation: sail 28s linear infinite; }
+.island-banner .boat svg { animation: bob 3s ease-in-out infinite; }
+.island-banner .waves { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; overflow: hidden; }
+.island-banner .waves .wave { position: absolute; left: 0; top: 0; width: 200%; height: 14px; fill: rgba(255, 255, 255, 0.35); animation: drift 12s linear infinite; }
+.island-banner .waves .wave.w2 { top: 20px; fill: rgba(255, 255, 255, 0.18); animation-duration: 18s; animation-direction: reverse; }
+.night .island-banner, .island-banner.night { color: #e8f1f8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .island-banner { background: linear-gradient(180deg, #0f2a44 0%, #1d4a73 60%, #17689a 60.3%, #0b2a46 100%); color: #e8f1f8; }
+  :root:not([data-theme="light"]) .island-banner p { color: #a9c4da; }
+  :root:not([data-theme="light"]) .island-banner .sun { background: #f6f1d5; box-shadow: 0 0 30px rgba(246, 241, 213, 0.45); }
+  :root:not([data-theme="light"]) .island-banner .cloud { background: rgba(255, 255, 255, 0.16); }
+}
+:root[data-theme="dark"] .island-banner { background: linear-gradient(180deg, #0f2a44 0%, #1d4a73 60%, #17689a 60.3%, #0b2a46 100%); color: #e8f1f8; }
+:root[data-theme="dark"] .island-banner p { color: #a9c4da; }
+
+/* ---- panels rise in one after another */
+.content > * { animation: rise 0.45s ease-out both; }
+.grid > * { animation: rise 0.5s ease-out both; }
+.grid > *:nth-child(2) { animation-delay: 0.06s; }
+.grid > *:nth-child(3) { animation-delay: 0.12s; }
+.grid > *:nth-child(4) { animation-delay: 0.18s; }
+.panel { transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s; }
+.panel.kpi:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(22, 50, 79, 0.1); }
+
+/* ---- KPI tiles: a colored icon chip each */
+.kpi .kpi-label { gap: 8px; }
+.kpi .chip { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+.kpi .kpi-label .chip svg { width: 15px; height: 15px; color: inherit; }
+.tone-coral .chip { background: rgba(255, 123, 84, 0.15); color: var(--coral-ink); }
+.tone-palm .chip { background: rgba(43, 182, 115, 0.15); color: var(--palm-ink); }
+.tone-sea .chip { background: rgba(76, 192, 230, 0.18); color: var(--accent-ink); }
+.tone-sun .chip { background: rgba(255, 210, 63, 0.28); color: var(--sand-ink); }
+.flame-on .chip svg { animation: flicker 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
+
+/* ---- meters fill in; the goal meter is palm green and sparkles once when the goal is met */
+.meter > span { background: linear-gradient(90deg, var(--sea), var(--accent)); transform-origin: left; animation: fill 0.9s cubic-bezier(.2, .8, .2, 1) both; }
+.meter.done > span { background: linear-gradient(90deg, #5fd39b, var(--palm-ink)); }
+.sparkle { position: relative; height: 0; }
+.sparkle i { position: absolute; right: 8px; top: -8px; width: 6px; height: 6px; border-radius: 50%; opacity: 0; animation: burst 1.3s ease-out 0.7s both; }
+
+/* ---- the voyage: a sea track with your boat on it */
+.voyage-track { position: relative; height: 38px; margin: 4px 0 2px; }
+.voyage-track .water { position: absolute; left: 0; right: 0; bottom: 6px; height: 8px; border-radius: 4px; background: var(--line-soft); overflow: hidden; }
+.voyage-track .water span { display: block; height: 100%; border-radius: 4px; transform-origin: left;
+  background: repeating-linear-gradient(90deg, var(--sea) 0 10px, #36aedb 10px 20px);
+  animation: fill 1.2s cubic-bezier(.2, .8, .2, 1) both, flow 2s linear infinite; }
+.voyage-track .ship { position: absolute; bottom: 11px; width: 26px; height: 26px; margin-left: -13px; color: var(--accent-ink);
+  animation: bob 2.8s ease-in-out infinite; }
+.voyage-track .goal-flag { position: absolute; right: -4px; bottom: 12px; width: 18px; height: 18px; color: var(--palm-ink); }
+
+/* ---- achievements: earned ones shine in sun gold */
+.ach.got { background: linear-gradient(135deg, #fff8dc, #fff1c2); border-color: #f3dc94; position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+.ach.got:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(224, 168, 0, 0.18); }
+.ach.got .ach-icon { background: var(--sun); color: #7a4e00; }
+.ach.got::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.75) 50%, transparent 60%); transform: translateX(-100%); }
+.ach.got:hover::after { animation: shine 0.9s ease-out; }
+.ach.got b em { color: #8a5a12; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ach.got { background: linear-gradient(135deg, rgba(255, 210, 63, 0.16), rgba(255, 210, 63, 0.07)); border-color: rgba(255, 210, 63, 0.28); }
+  :root:not([data-theme="light"]) .ach.got b em { color: var(--sun); }
+  :root:not([data-theme="light"]) .ach.got::after { background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.18) 50%, transparent 60%); }
+}
+:root[data-theme="dark"] .ach.got { background: linear-gradient(135deg, rgba(255, 210, 63, 0.16), rgba(255, 210, 63, 0.07)); border-color: rgba(255, 210, 63, 0.28); }
+:root[data-theme="dark"] .ach.got b em { color: var(--sun); }
+
+/* ---- leaderboard medals, row hover, bars that grow */
+.medal { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 12px; font-weight: 800; color: #5b3d00; }
+.medal.m1 { background: radial-gradient(circle at 35% 30%, #fff3b0, #ffd23f 55%, #e0a800); box-shadow: 0 0 0 3px rgba(255, 210, 63, 0.3); }
+.medal.m2 { background: radial-gradient(circle at 35% 30%, #ffffff, #cfd8e0 55%, #9aa8b5); color: #34495e; }
+.medal.m3 { background: radial-gradient(circle at 35% 30%, #ffe1c4, #e0a06a 55%, #b8733a); color: #5a2e0b; }
+table.data tbody tr td { transition: background 0.15s; }
+table.data tbody tr:hover td { background: var(--panel-2); }
+table.data tbody tr.me td, table.data tbody tr.me:hover td { background: var(--accent-wash); }
+.inline-bar .track span, .duel .track span { transform-origin: left; animation: fill 0.9s cubic-bezier(.2, .8, .2, 1) both; }
+.inline-bar .track span { background: linear-gradient(90deg, var(--sea), var(--series-1)); }
+
+/* ---- charts: bars grow up from the baseline, calendar days fade in */
+.chart .bar { transform-box: fill-box; transform-origin: 50% 100%; animation: grow 0.6s cubic-bezier(.2, .8, .2, 1) both; }
+.heat rect.cell { animation: fadein 0.6s ease-out both; }
+.heat rect.cell:hover { stroke: var(--ink); stroke-width: 1.5; }
+
+/* ---- notices in warm sand, avatars with a ring */
+.notice { background: var(--warn-wash); color: var(--warn-ink); border: 1px solid rgba(243, 220, 148, 0.7); }
+.notice a { color: var(--warn-ink); text-decoration: underline; }
+.notice svg { animation: ring 2.6s ease-in-out infinite; transform-origin: 50% 0; }
+.avatar { box-shadow: 0 0 0 2px var(--panel), 0 1px 3px rgba(22, 50, 79, 0.25); }
+.side .avatar { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25); }
+
+/* ---- page head accent */
+.page-head h1 { display: inline-flex; align-items: center; gap: 10px; }
+.page-head h1 .head-icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff;
+  background: linear-gradient(135deg, var(--sea), var(--accent)); box-shadow: 0 4px 10px rgba(27, 134, 214, 0.3); }
+.page-head h1 .head-icon svg { width: 18px; height: 18px; }
+.page-head h1 .head-icon.coral { background: linear-gradient(135deg, #ff9a73, var(--coral)); box-shadow: 0 4px 10px rgba(255, 123, 84, 0.3); }
+.page-head h1 .head-icon.palm { background: linear-gradient(135deg, #5fd39b, var(--palm-ink)); box-shadow: 0 4px 10px rgba(43, 182, 115, 0.3); }
+.page-head h1 .head-icon.sun { background: linear-gradient(135deg, #ffe27a, #f2b705); color: #6b4300; box-shadow: 0 4px 10px rgba(255, 210, 63, 0.4); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes sail { from { left: -10%; } to { left: 104%; } }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes glow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes cloud { from { transform: translateX(80px); } to { transform: translateX(-560px); } }
+@keyframes twinkle { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.85; } }
+@keyframes flicker { 0%, 100% { transform: scale(1) rotate(-4deg); } 50% { transform: scale(1.15) rotate(4deg); } }
+@keyframes flow { from { background-position: 0 0; } to { background-position: 20px 0; } }
+@keyframes shine { to { transform: translateX(100%); } }
+@keyframes ring { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(14deg); } 90% { transform: rotate(-12deg); } 95% { transform: rotate(6deg); } }
+@keyframes burst { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); } }
+
+@media (max-width: 760px) {
+  .side-sea { display: none; }
+  .island-banner .text { max-width: 100%; }
+  .island-banner .scene { opacity: 0.4; width: 75%; }
+  .island-banner h1 { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

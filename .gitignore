@@ -1,0 +1,29 @@
+﻿# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node / builds
+node_modules/
+app/dist/
+desktop/build/
+desktop/dist/
+
+# Secrets
+.env
+.env.local
+*.env.local
+
+# Big downloaded AI models (re-downloaded automatically)
+models/
+
+# Runtime output
+logs/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/

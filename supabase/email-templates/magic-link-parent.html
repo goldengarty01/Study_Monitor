@@ -1,0 +1,13 @@
+<!-- Supabase -> Authentication -> Emails -> "Magic link". In FOCUS only parents sign in this way.
+     Subject: A student asked for your approval on FOCUS -->
+<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;padding:24px;color:#16324f">
+  <h2 style="margin:0 0 12px">A student asked for your approval</h2>
+  <p>Someone under 18 signed up for <b>FOCUS</b>, a study-focus website, and gave your email address as
+     their parent or guardian. Their account stays locked until you decide.</p>
+  <p><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#2bb673;color:#fff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:12px">Review the request</a></p>
+  <p>Or open the parent page and enter this code:</p>
+  <p style="font-size:30px;font-weight:bold;letter-spacing:8px;background:#fff6cc;border-radius:12px;padding:12px;text-align:center;margin:14px 0">{{ .Token }}</p>
+  <p style="font-size:13px">What FOCUS does: it uses the webcam <b>on the student's own computer</b> to notice when they get
+     distracted while studying (phone, eyes closed, leaving the desk). Video never leaves their computer.</p>
+  <p style="color:#6b7c93;font-size:13px">Not your child, or you didn't expect this? Ignore this email and the account stays locked.</p>
+</div>

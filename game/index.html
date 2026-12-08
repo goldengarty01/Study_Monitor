@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titanic Voyage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f0d48a"/><stop offset="1" stop-color="#8a6224"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <header class="masthead">
+    <div class="masthead-side">
+      <span class="label">Voyage <span id="voyage-no" class="typed">No. 1</span></span>
+      <div class="chips">
+        <span class="chip" id="chip-rank" title="Your rank"></span>
+        <span class="chip" id="chip-coins" title="Coins to spend in the shipyard"></span>
+        <span class="chip" id="chip-streak" title="Days in a row with 25+ focused minutes"></span>
+      </div>
+    </div>
+    <div class="brand">
+      <h1>R.M.S. Titanic</h1>
+      <p class="tagline">The Captain's Bridge &middot; Southampton to New York</p>
+    </div>
+    <div class="masthead-side right">
+      <span id="ship-date" class="typed"></span>
+      <span><span id="ship-time" class="clock"></span> <span id="voyage-day" class="label"></span></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" id="stage">
+      <div class="scene3d" id="scene3d"></div>
+
+      <div class="hud hud-command">
+        <svg viewBox="0 0 200 120" class="telegraph-svg" aria-hidden="true">
+          <path d="M10,110 A90,90 0 0 1 190,110 Z" fill="url(#brass)" stroke="#2c2116" stroke-width="2"/>
+          <path d="M24,110 A76,76 0 0 1 176,110 Z" class="tele-face"/>
+          <line x1="100" y1="110" x2="100" y2="36" class="tele-divider"/>
+          <text x="48" y="102" class="tele-text">STOP</text>
+          <text x="152" y="92" class="tele-text">FULL</text>
+          <text x="152" y="104" class="tele-text">AHEAD</text>
+          <g id="tele-lever"><line x1="100" y1="110" x2="100" y2="30"/><circle cx="100" cy="30" r="7"/></g>
+          <circle cx="100" cy="110" r="10" fill="url(#brass)" stroke="#2c2116" stroke-width="2"/>
+        </svg>
+        <button id="telegraph-btn" class="brass-btn">Ring FULL AHEAD</button>
+        <p id="session-info" class="session-info"></p>
+        <div class="camera-btns" role="group" aria-label="Camera">
+          <button data-camera="overview">Overview</button>
+          <button data-camera="deck">On deck</button>
+          <button data-camera="bow">The bow</button>
+          <button data-camera="sky">Sky view</button>
+        </div>
+        <button id="damage-btn" class="hud-btn">&#9875; Damage control</button>
+        <button id="mute-btn" class="hud-btn"></button>
+      </div>
+
+      <div class="hud minimap" id="minimap" data-mode="normal">
+        <div class="minimap-bar">
+          <span>Sea Chart</span>
+          <button data-map="min" title="Minimise chart">&#8211;</button>
+          <button data-map="max" title="Maximise chart">&#10530;</button>
+        </div>
+        <div id="view-chart" class="minimap-chart"></div>
+      </div>
+
+      <div class="scene-hint">Drag to look around &middot; scroll to zoom out over the map</div>
+    </section>
+
+    <section class="card instruments">
+      <div class="instr-voyage">
+        <div class="story-line" id="story-line"></div>
+        <div class="leg-ends"><span id="leg-from"></span><span id="leg-to"></span></div>
+        <div class="leg-bar"><div id="leg-fill"></div><div id="leg-ship">&#9875;</div></div>
+        <div class="leg-info" id="leg-info"></div>
+        <div class="instr-souls"><span id="souls-count" class="typed">2,215</span> souls aboard &middot; <span id="souls-lost"></span></div>
+      </div>
+      <div class="gauges" id="gauges"></div>
+    </section>
+
+    <div class="lower">
+      <section class="card missions">
+        <h2>Today's Orders</h2>
+        <div id="missions"></div>
+      </section>
+      <section class="card logbook">
+        <h2>Captain's Log</h2>
+        <ol id="log"></ol>
+      </section>
+      <section class="card souls">
+        <h2>Souls Aboard</h2>
+        <div class="souls-bars" id="souls-bars"></div>
+      </section>
+    </div>
+
+    <section class="card cabin">
+      <h2>Captain's Cabin</h2>
+      <div class="cabin-grid">
+        <div id="cabin-rank" class="cabin-rank"></div>
+        <div class="cabin-shop">
+          <h3>Shipyard</h3>
+          <div id="shop" class="shop"></div>
+          <h3>Paint jobs</h3>
+          <div id="paint" class="paint"></div>
+        </div>
+        <div>
+          <h3>Achievements</h3>
+          <div id="achievements" class="ach-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card manifest-card">
+      <h2>Passenger Manifest</h2>
+      <div id="view-manifest"></div>
+    </section>
+
+    <section class="card simulator" id="simulator">
+      <h2>Study Monitor Simulator <small>(temporary, until the real webcam monitor is connected)</small></h2>
+      <div class="sim-row">
+        <span class="sim-label">Game speed</span>
+        <button data-speed="1">Real time</button>
+        <button data-speed="60">Fast: 1 sec = 1 min</button>
+        <button data-skip="21600000">Skip 6 hours</button>
+      </div>
+      <div class="sim-row">
+        <span class="sim-label">Pretend the monitor saw&hellip;</span>
+        <button data-ev="phone">&#128241; Phone</button>
+        <button data-ev="screen">&#127916; Entertainment on screen</button>
+        <button data-ev="eyes_closed">&#128564; Eyes closed</button>
+        <button data-ev="away">&#128694; Left the desk</button>
+      </div>
+      <div class="sim-row">
+        <span class="sim-label">Weather</span>
+        <button data-weather="">Auto</button>
+        <button data-weather="clear">Clear</button>
+        <button data-weather="cloudy">Cloudy</button>
+        <button data-weather="rain">Rain</button>
+        <button data-weather="fog">Fog</button>
+        <button data-weather="storm">Storm</button>
+      </div>
+      <div class="sim-row">
+        <span class="sim-label">Save game</span>
+        <button id="reset-btn" class="danger">Start a brand-new game</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="damage-panel" class="overlay" hidden>
+    <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="damage-title">
+      <h2 id="damage-title">Damage Control: Hull Diagram</h2>
+      <p class="modal-note">The 16 watertight compartments. A breached one fills up and spills over into the next.
+        Every 25 focused minutes, the carpenters seal one.</p>
+      <div id="view-ship"></div>
+      <button class="brass-btn" id="damage-close">Back to the bridge</button>
+    </div>
+  </div>
+  <div id="overlay" class="overlay" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/ship.js"></script>
+  <script src="js/ui.js"></script>
+  <script type="module" src="js/scene3d.js"></script>
+</body>
+</html>
